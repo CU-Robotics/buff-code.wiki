@@ -53,7 +53,7 @@ The script will then install ROS and it's dependencies, this was taken almost wo
 
 Finally the script will install the teensy loader binaries to buffpy/bin (not totally support right now).
 
-To test the install you'll need to resource the buff.bash (setup script) and then you can test buffpy.
+To test the install you'll need to re-source the buff.bash (setup script) and then you can test buffpy.
 
     source buff.bash
     buffpy -h
