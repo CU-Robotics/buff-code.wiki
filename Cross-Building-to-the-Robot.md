@@ -1,0 +1,1 @@
+This guide will use buffpy to install our code to a robot. To run the install you will need to know the IP of the robot (eventually we will have static IPs for each robot). 
