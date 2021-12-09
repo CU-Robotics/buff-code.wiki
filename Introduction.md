@@ -1,5 +1,3 @@
-# Buff-Code Introduction
-
 This workspace is designed to make developing code for CU Robotics easy. The main idea behind it is that everything you'll need to build, debug, install and run code is integrated in the workspace. 
 
 Some important features and tools used:
