@@ -1,5 +1,7 @@
 This workspace is designed to be used in an Ubuntu18 environment. The guides to setup Ubuntu on you PC/Laptop have been omitted because there are plenty of sufficient ones online. As well there are many different cases for installing Ubuntu: dual boot will share your drive with your existing OS, full install will overwrite your existing OS. The instructions will also be different depending on your machines existing OS and hardware.
 
+# Ubuntu Install
+
    *Caution: Installing a new OS can result in erasing data that you did not mean to erase, be careful what guide you follow and ask returning team members for assistance if you feel unsure of anything.*
 
 Once you have Ubuntu18 installed follow the steps below to install the workspace:
@@ -59,3 +61,27 @@ To test the install you'll need to re-source the buff.bash (setup script) and th
     buffpy -h
 
 If buffpy prints out a usage message that means the install worked (for the most part). If there are errors ask a returner if they recognize the issue (they will likely have resolved it before) or you can dive into the install script and try to debug the issue.
+
+# Docker MacOS
+[Docker Install Guide](https://docs.docker.com/desktop/mac/install/)
+_Be sure to read the official docker guide as well_
+
+1. Download the version of docker that corresponds with your machine (intel vs apple chips)
+    if you're not sure click the apple symbol in the upper left corner and select 'about this mac'
+
+2. Double click on the docker dmg file you just downloaded this will launch the installer
+    You may need to upgrade your computer's OS to a supported docker version, check the guide to see which versions are supported
+
+3. After adding docker to your applications you can launch it.
+
+4. Open a terminal and run:
+
+    `docker run hello-world`
+
+5. To see what version of docker you're using run:
+
+    `docker version`
+
+6. If you need more help you can also run:
+
+    `docker --help`
