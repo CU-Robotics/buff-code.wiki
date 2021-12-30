@@ -66,6 +66,8 @@ If buffpy prints out a usage message that means the install worked (for the most
 [Docker Install Guide](https://docs.docker.com/desktop/mac/install/)
 _Be sure to read the official docker guide as well_
 
+## Docker setup
+
 1. Download the version of docker that corresponds with your machine (intel vs apple chips)
     if you're not sure click the apple symbol in the upper left corner and select 'about this mac'
 
@@ -85,3 +87,17 @@ _Be sure to read the official docker guide as well_
 6. If you need more help you can also run:
 
     `docker --help`
+
+## Building a docker image
+
+Docker uses Dockerfiles to build an image (which is then used to run a container). Our Dockerfile is located in the root buff-code directory. to build the image switch the to project root and run:
+
+    `docker build . -t buffbox:<tag>`
+
+The tag specifies what specific build you are making. For the base image the tag will be base, if you want to setup an experimental environment use a different tag. 
+
+The build will take some time but when it finishes you can run:
+
+    `docker run -it buffbox:base`
+
+The -it option tells the container to open an interactive shell. We can also use -e DISPLAY=host.docker.local:0 to share the monitor (important for looking at ROS guis).
