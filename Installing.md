@@ -101,3 +101,15 @@ The build will take some time but when it finishes you can run:
     `docker run -it buffbox:base`
 
 The -it option tells the container to open an interactive shell. We can also use -e DISPLAY=host.docker.local:0 to share the monitor (important for looking at ROS guis).
+
+If you want to setup a docker repo go to [docker hub](hub.docker.com) and setup an account. Once you create an account make a new repo called buffbox. To push your image to the repo first log in with you docker hub account:
+
+    `docker login -u <username>`
+
+Then tag the image:
+
+    `docker tag buffbox:<some ID> <username>/buffbox:<some ID>`
+
+And push it
+
+    `docker push <username>/buffbox:<some ID>`
