@@ -1,8 +1,10 @@
-This workspace is designed to be used in an Ubuntu18 environment. The guides to setup Ubuntu on you PC/Laptop have been omitted because there are plenty of sufficient ones online. As well there are many different cases for installing Ubuntu: dual boot will share your drive with your existing OS, full install will overwrite your existing OS. The instructions will also be different depending on your machines existing OS and hardware.
+This workspace is designed to be used in an Ubuntu18 environment. The guides to setup Ubuntu on you PC/Laptop have been omitted because there are plenty of sufficient ones online. As well there are many different cases for installing Ubuntu: dual boot will share your drive with your existing OS, full install will overwrite your existing OS, a vm and docker container lay on top of your OS. The instructions will also be different depending on your machines existing OS and hardware.
+
+   *Caution: Installing a new OS can result in erasing data that you did not mean to erase, be careful what guide you follow and ask returning team members for assistance if you feel unsure of anything.*
 
 # Ubuntu
 
-   *Caution: Installing a new OS can result in erasing data that you did not mean to erase, be careful what guide you follow and ask returning team members for assistance if you feel unsure of anything.*
+_sorta not supported rn_
 
 Once you have Ubuntu18 installed follow the steps below to install the workspace:
 
@@ -90,25 +92,39 @@ _Be sure to read the official docker guide as well_
 
 ## Building a docker image
 
-Docker uses Dockerfiles to build an image (which is then used to run a container). Our Dockerfile is located in the root buff-code directory. to build the image switch the to project root and run:
+Docker uses Dockerfiles to build an image (which is then used to run a container). Our Dockerfile is located in the root buff-code directory. there is a second Dockerfile in container/base that is used to build the base images (this takes awhile and should only be done if our dependencies change). 
 
-    `docker build . -t buffbox:<tag>`
+    cd container/base 
+    docker build . -t mdsdev0/buffbox:<x86_64/aarch64>-base
 
-The tag specifies what specific build you are making. For the base image the tag will be base, if you want to setup an experimental environment use a different tag. 
+The base image is just all of the installs and none of our code, there are also two bases x86_64 and aarch64. Make sure to build the right one. When building the Docker file under buff-code you are essentially adding the code you have locally to a base image. This would be similar to:
 
-The build will take some time but when it finishes you can run:
+    docker run -it -v ${PATH_TO_BUFF_CODE}:/home/cu-robotics/buff-code mdsdev0/buffbox:x86_64-base
 
-    `docker run -it buffbox:base`
+Which uses -v to mount the code to a base image.
 
-The -it option tells the container to open an interactive shell. We can also use -e DISPLAY=host.docker.local:0 to share the monitor (important for looking at ROS guis).
+    docker run -it mdsdev0/buffbox:x86_64-dev
 
-If you want to setup a docker repo go to [docker hub](hub.docker.com) and setup an account. Once you create an account make a new repo called buffbox. To push your image to the repo first log in with you docker hub account:
+After a fresh build (base and dev) these two commands will essentially be the same. buffbash also has an alias spinup,
+
+    "docker run -it \
+	-e DISPLAY=host.docker.internal:0 \
+	-v $HOME/buff-code:/home/cu-robotics/buff-code \
+	--net=host "   
+
+The -it option tells the container to open an interactive shell. We can also use -e DISPLAY=host.docker.local:0 to share the monitor (important for looking at ROS guis). The -v mounts your code in the container, this only works if your code is under $HOME. The --net=host tells the container to share a network with the host. After sourcing buff-bash:
+
+    spinup <any other options you need> <IMAGENAME>
+
+## Docker hub
+
+If you want to setup a docker repo go to [docker hub](hub.docker.com) and setup an account. Once you create an account make a new repo called buffbox. To push your image to the repo first log in with you docker hub account in a terminal:
 
     `docker login -u <username>`
 
 Then tag the image:
 
-    `docker tag buffbox:<some ID> <username>/buffbox:<some ID>`
+    `docker tag buffbox:<some tag> <username>/buffbox:<some tag>`
 
 And push it
 
