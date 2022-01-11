@@ -57,17 +57,13 @@ To test the install run
 	source buff.bash
 	buffpy -h
 
-you should see the output from above.
+you should see the usage output.
 
 ### Building
 
-Now that we know buff works we can build the workspace. 
+Now that we know buffpy works we can build the workspace. 
 
 	buffpy --build debug
-
-You can change the build by specifying a different profile.
-
-	buffpy --build release
 
 If you have issues building the workspace you probably need to source buff.bash or you can clean the workspace.
 
@@ -81,12 +77,12 @@ The buff executable supports installing the workspace to a Jetson Nano (this is 
 
   	buffpy --install
 
-This will copy all of the lib and binary files as well as install scripts, buff.bash and config files. Make sure the $ROBOT_IP variable points to the machine you want or you might end up pushing to the work device. Adjust this variable in buff.bash if necessary.
+This will copy all of the lib and binary files as well as install scripts, buff.bash and config files. Make sure the $ROBOT_IP variable points to the machine you want or you might end up pushing to the wrong device. Adjust ROBOT_IP in buff.bash if necessary.
 
 ### Launching
 
 To launch the main cognition program use the launch binary (which is already on your path).
 
-  	run
+  	run debug_live.yaml
 
-This script spawns the necessary threads for the vision pipeline (roscore, buffvision and other debug nodes)
+This script spawns the necessary threads for the vision pipeline (roscore and other debug nodes)
