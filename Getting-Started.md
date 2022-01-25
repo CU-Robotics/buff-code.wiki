@@ -4,9 +4,13 @@ This section assumes you have installed docker. In a terminal run:
 
     docker run -it -e DISPLAY=host.docker.internal --net=host mdsdev0/buffbox:x86_64-dev
 
-If you have our code you can also use the spinup alias:
+If you have our code (and have an Intel processor) you can also use the spinup alias:
 
     spinup mdsdev0/buffbox:x86_64-dev
+
+or, for m1 mac:
+
+    spinup mdsdev0/buffbox:aarch64-dev
 
 Either of these commands should result in an interactive terminal in the container. Now you should be able to start our systems:
 
