@@ -44,11 +44,11 @@ or if you don't have ssh keys setup
 
 Load environment variables
 
-	source buff.bash
+	source buffpy/buff.bash
 
 Now run the install from the root of the project
 
-	source scripts/install.bash 
+	source buffpy/scripts/install.bash 
 
   *the install has a bug that may require this additional command*
 
@@ -58,7 +58,7 @@ After this installs the dependencies you will have full functionality.
 
 To test the install run
 
-	source buff.bash
+	source buffpy/buff.bash
 	buffpy -h
 
 you should see the usage output.
@@ -81,7 +81,7 @@ The buff executable supports installing the workspace to a Jetson Nano (this is 
 
   	buffpy --install
 
-This will copy all of the lib and binary files as well as install scripts, buff.bash and config files. Make sure the $ROBOT_IP variable points to the machine you want or you might end up pushing to the wrong device. Adjust ROBOT_IP in buff.bash if necessary.
+This will copy all of the lib and binary files as well as install scripts, buff.bash and config files. Make sure the device is registered in buffpy/config/robots/robots.yaml. Adjust ROBOT_IP in buff.bash if necessary.
 
 ### Launching
 
