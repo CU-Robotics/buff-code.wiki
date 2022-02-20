@@ -19,6 +19,10 @@ To run the install make sure your target devices are registered in buffpy/config
     edge2:
       - 'sentry'
 
+and if you haven't run 
+
+    buffpy --build debug
+
 Using the buffpy CLI run the install with:
 
     buffpy --install
