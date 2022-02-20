@@ -1,4 +1,4 @@
-At the core of our workspace is being able to build, install, launch and clean our code. While run is used to launch our processes, buffpy can clean your workspace (remove unnecessary build files and data), build the workspace, ssh to a robot, install code on a robot and hopefully in the future flash our micro-controllers. After you source buff.bash you can print your PYTHONPATH and PATH from a terminal (Docker will automatically source buff.bash):
+At the core of our workspace is being able to build, install, launch and clean our code. buffpy is a python CLI tool that can clean a workspace (remove unnecessary build files and data), build the workspace, ssh to a robot, install code on a group of robots and hopefully in the future flash our micro-controllers (coming soon). After you source buffpy/buff.bash you can print your PYTHONPATH and PATH from a terminal (Docker will automatically source buff.bash):
 
     echo $PATH
 
@@ -42,7 +42,19 @@ and then
 
     catkin build --profile debug
 
-Building the workspace will generate a lot of files but the only ones we need to worry about are in buffpy/lib and buffpy/bin (currently nothing will be built to buffpy/bin). These two directories are where all of our code will live. The only things we need to run code on the robot are in buffpy, config and buff.bash. It is packaged like this to make installing to the robot easier. In addition since buffpy/lib is on our PYTHONPATH we can import those python scripts to other python files (or even a console interpreter). 
+Building the workspace will generate a lot of files but the only ones we need to worry about are in buffpy/lib and buffpy/bin (currently nothing will be built to buffpy/bin). These two directories are where all of our code will live. The only things we need to run code on the robot are in buffpy. It is packaged like this to make installing to the robot easier. In addition since buffpy/lib is on our PYTHONPATH we can import those python scripts to other python files (or even a console interpreter). 
 
-In the future we will likely have more compiled programs that will actually need to use the build system, python scripts are not compiled and thus don't really need to be installed by the build. The build installs our python scripts in order to keep all of our source code separate from what we run and when needed we can configure profiles that will only install specific python scripts (keeping buffpy/lib as light as possible). Use buffpy/lib in development so you don't need to build over and over again. When you run clean buffpy/lib will get deleted so make sure to copy your changes back to src.
+    buffpy
+      - bin
+      - lib
+      - config
+        - install
+        - lib
+      - scripts
+      - models
+      - buff.bash
+      - package.xml
+
+
+In the future we will likely have a ros_teensy integration to build our firmware which will live in bin.
 
