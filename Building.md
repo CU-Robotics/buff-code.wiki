@@ -42,6 +42,11 @@ and then
 
     catkin build --profile debug
 
+If you want a completely fresh workspace (i.e. clear data buffpy/lib and catkin files):
+
+    buffpy --clean
+
+buffpy clean is mostly used to clean the workspace before pushing to git. Use it with caution because it cleans everything generated in the workspace.
 Building the workspace will generate a lot of files but the only ones we need to worry about are in buffpy/lib and buffpy/bin (currently nothing will be built to buffpy/bin). These two directories are where all of our code will live. The only things we need to run code on the robot are in buffpy. It is packaged like this to make installing to the robot easier. In addition since buffpy/lib is on our PYTHONPATH we can import those python scripts to other python files (or even a console interpreter). 
 
     buffpy
