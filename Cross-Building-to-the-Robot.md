@@ -19,7 +19,7 @@ To run the install make sure your target devices are registered in buffpy/config
     edge2:
       - 'sentry'
 
-and if you haven't run 
+and if you haven't yet, run 
 
     buffpy --build debug
 
