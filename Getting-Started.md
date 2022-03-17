@@ -1,10 +1,13 @@
+# BuffCode 
+  This workspace is designed to develop robotic software systems. BuffCode is meant to be installed on a host machine not and edge device (robot). BuffPy is used to install the code on edge devices, it is possible to install the code through Github CLI but this is not recommended. You can run BuffCode on your machine using one of the methods listed below. For Installation concerns see the [Installing Wiki](https://github.com/CU-Robotics/buff-code/wiki/Installing).
+
 ## Docker
 
-This section assumes you have installed docker. In a terminal run:
+This section assumes you have installed docker and qemu. In a terminal run:
 
     docker run -it -e DISPLAY=host.docker.internal --net=host mdsdev0/buffbox:x86_64-dev
 
-If you have our code (and have an Intel processor) you can also use the spinup alias:
+If you have our code (windows support is iffy) you can also use the equivalent spinup alias:
 
     spinup mdsdev0/buffbox:x86_64-dev
 
@@ -34,7 +37,7 @@ Now we can use some of these commands to checkout the system:
 
 ### Install
 
-Clone the repo to your machine
+Clone the repo to your machine (best to clone it in /home/$USERNAME)
 
 	git clone git@github.com:/CU-Robotics/buff-code.git
 
@@ -42,26 +45,20 @@ or if you don't have ssh keys setup
 
 	git clone https://github.com/CU-Robotics/buff-code.git
 
-Load environment variables
-
-	source buffpy/buff.bash
-
-Now run the install from the root of the project
+Now run the install from the root of the project (home/$USERNAME/buff-code)
 
 	source buffpy/scripts/install.bash 
 
-  *the install has a bug that may require this additional command*
-
-    sudo apt install --reinstall ros-melodic-desktop-full
-
 After this installs the dependencies you will have full functionality.
 
-To test the install run
+To test the install source the environment and check buffpy
 
 	source buffpy/buff.bash
 	buffpy -h
 
-you should see the usage output.
+you should see the usage output. There is also basic functionality to diagnose install issues
+
+        buffpy --diagnostic
 
 ### Building
 
@@ -77,16 +74,20 @@ Be careful with this command because it can remove things you don't want it too.
 
 ### Installing to the robot
 
-The buff executable supports installing the workspace to a Jetson Nano (this is how you should always install). After building the workspace run:
+The buff executable supports installing the workspace to a Jetson Nano or an Ubuntu environment. After building the workspace run:
 
   	buffpy --install
 
-This will copy all of the lib and binary files as well as install scripts, buff.bash and config files. Make sure the device is registered in buffpy/config/robots/robots.yaml. Adjust ROBOT_IP in buff.bash if necessary.
+This will copy buffpy to the registered devices. You can add devices to the registry in buffpy/config/robots/robots.yaml.
 
 ### Launching
 
-To launch the main cognition program use the launch binary (which is already on your path).
+To launch a system use the odyssey launch platform. This will spawn a system with the specified definition locally. 
 
-  	run debug_live.yaml
+  	run debug.yaml
 
-This script spawns the necessary threads for the vision pipeline (roscore and other debug nodes)
+This script spawns the necessary threads for the vision pipeline (roscore and other debug nodes). If you want to launch a system on the robot you can ssh into the bot and call run.
+
+        ssh cu-robotics@<HOSTNAME or IP>
+        cd buff-code && source buffpy/buff.bash
+        run debug.yaml
