@@ -20,18 +20,19 @@ This can be tested with ping, on your development machine run:
 Next on the development machine build and run the deployment:
 
    buffpy --build debug
+
    buffpy --installKeys # (allows you to install without re-entering the password)
-   buffpy --install
 
-Next ssh into edgeX and run the two setup scripts
+   buffpy --initialize # currently broken, use --install. when this is fixed the next step will be unnecessary
 
-    source buffpy/scripts/robot_setup.bash
+Next ssh into edgeX and run the install
+
     source buffpy/scripts/install.bash
 
-This will install all our dependencies and binaries on the edge device.
+This will install all our dependencies and requirements on the edge device.
 
 ## method 2
 
-Instead of installing from a development machine, if your device has an internet connection you can clone git and run then the install scripts like above.
+Instead of installing from a development machine, if your device has an internet connection you can clone git and run then the install scripts like above. Although, this not recommend because you will end up with all the source and tools which are not needed on the robot.
 
 buffbot.service is untested and may not work.
