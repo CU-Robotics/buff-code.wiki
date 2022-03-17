@@ -1,6 +1,6 @@
 Our installation sends the local buffpy package to a set of devices with SCP. 
 
-The source code on each robot is the same. The difference is the configuration it is launched with. These configurations are defined in buffpy/config/lib. Ex:
+The source code on each robot is the same. The difference is the configuration it is launched with. These configurations are defined in buffpy/config/system. Ex:
 
     infantry.yaml
     hero.yaml
@@ -24,7 +24,7 @@ To run the install make sure your target devices are registered in buffpy/config
     edge2:
       - 'sentry'
 
-The type of robot needs to correspond to its system launch yaml. Meaning every type should have a type.yaml in buffpy/config/lib.
+The type of robot needs to correspond to its system launch yaml. Meaning every type should have a type.yaml in buffpy/config/system.
 
 and if you haven't yet, run 
 
