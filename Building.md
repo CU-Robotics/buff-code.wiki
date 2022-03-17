@@ -1,12 +1,12 @@
-At the core of our workspace is being able to build, install, launch and clean our code. buffpy is a python CLI tool that can clean a workspace (remove unnecessary build files and data), build the workspace, ssh to a robot, install code on a group of robots and hopefully in the future flash our micro-controllers (coming soon). After you source buffpy/buff.bash you can print your PYTHONPATH and PATH from a terminal (Docker will automatically source buff.bash):
+At the core of our workspace is being able to build, install, launch and clean our code. BuffPy is a python CLI tool that can clean a workspace, build the workspace, ssh to a robot, install code on a group of robots and hopefully in the future flash our micro-controllers (coming soon). After you source buffpy/buff.bash you can print your PYTHONPATH and PATH from a terminal (Docker will automatically source buff.bash):
 
     echo $PATH
 
-   Should contain /home/< USERNAME >/buff-code/buffpy/bin
+   Should contain /home/< USERNAME >/buff-code/buffpy/bin & /home/< USERNAME >/.local/bin
 
     echo $PYTHONPATH
 
-   Should contain /home/< USERNAME >/buff-code/buffpy/lib
+   Should contain /home/< USERNAME >/buff-code/buffpy/lib & /home/< USERNAME >/.local/lib/python3.6/dist-packages
 
 Since the buffpy script is now on our path (in buffpy/bin) we can run it from a terminal like:
 
@@ -36,7 +36,9 @@ To build the workspace you'll need to choose a profile (or configure a new one).
 
 This will run 
 
-    catkin clean (similar to 'buffpy --clean' but will only remove catkin generated files)
+    catkin clean -b -y
+
+If there is a build conflict (new profile or config changes).
 
 and then 
 
@@ -55,7 +57,8 @@ Building the workspace will generate a lot of files but the only ones we need to
       - lib
       - config
         - install
-        - lib
+        - data
+        - system
       - scripts
       - models
       - buff.bash
