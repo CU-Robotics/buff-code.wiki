@@ -64,7 +64,7 @@ you should see the usage output. There is also basic functionality to diagnose i
 
 Now that we know buffpy works we can build the workspace. 
 
-	buffpy --build debug
+	buffpy --build deploy
 
 If you have issues building the workspace you probably need to source buff.bash or you can clean the workspace.
 
@@ -88,6 +88,6 @@ To launch a system use the odyssey launch platform. This will spawn a system wit
 
 This script spawns the necessary threads for the vision pipeline (roscore and other debug nodes). If you want to launch a system on the robot you can ssh into the bot and call run.
 
-        ssh cu-robotics@<HOSTNAME or IP>
+        ssh -X cu-robotics@<HOSTNAME or IP>
         cd buff-code && source buffpy/buff.bash
         run debug.yaml
