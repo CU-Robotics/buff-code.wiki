@@ -37,21 +37,13 @@ optional arguments:
   --clean            Clean the current bin and data, NOT recoverable; only run
                      this if you are sure you want to
 
-To build the workspace you'll need to choose a profile (or configure a new one). The only profile currently is debug so run:
+To build the workspace you'll need to choose a profile (or configure a new one). Profiles define which files need to be built, to build everything run:
 
-    buffpy --build debug
+    buffpy --build all
 
-This will run 
+This will build the firmware with pio, rust files with cargo and will install python3 scripts to buffpy/lib
 
-    catkin clean -b -y
-
-If there is a build conflict (new profile or config changes).
-
-and then 
-
-    catkin build --profile debug
-
-If you want a completely fresh workspace (i.e. clear data buffpy/lib and catkin files):
+If you want a completely fresh workspace (i.e. clear data buffpy/lib and pio and cargo generated file):
 
     buffpy --clean
 
