@@ -6,7 +6,7 @@ At the core of our workspace is being able to build, install, launch and clean o
 
     echo $PYTHONPATH
 
-   Should contain /home/< USERNAME >/buff-code/buffpy/lib & /home/< USERNAME >/.local/lib/python3.6/dist-packages
+   Should contain /home/< USERNAME >/buff-code/buffpy/lib
 
 Since the buffpy script is now on our path (in buffpy/bin) we can run it from a terminal like:
 
@@ -14,21 +14,28 @@ Since the buffpy script is now on our path (in buffpy/bin) we can run it from a 
 
 Without passing any arguments you will see a usage message. This can also be seen with the -h option.
 
-    usage: buffpy [-h] [--sshBot] [--GDrive ACTION FOLDER_ID] [--installKeys] [--launch LOCATION]
-					[--botPull] [--build PROFILE] [--clean] [--flash FQBN FW]
+    usage: /home/mdyse/buff-code/buffpy/bin/buffpy [-h] [--installKeys]
+                                               [--launch LOCATION] [--botPull]
+                                               [--build PROFILE]
+                                               [--train MODEL] [--install]
+                                               [--diagnostic] [--initialize]
+                                               [--upload] [--clean]
 
-    CU-Robotics Digital House-Keeper
+CU-Robotics Multi-Agent Deployment Manager
 
-    optional arguments:
-    -h, --help            show this help message and exit
-    --sshBot              SSH into the bot at the ROBOT_IP env variable
-    --setBot ROBOT_IP     Set the IP of the robot in development
-    --installKeys         Push local sshkeys to the robot at ROBOT_IP
-    --launch LOCATION     Launch the robots software locally (True, 1) or on the bot (bot)
-    --botPull             Pull data from the robot at ROBOT_IP
-    --build PROFILE       Builds the workspace locally (debug) or to the robot_ip (install)
-    --clean               Clean the current bin and data, NOT recoverable; only run this if you are sure you want to
-    --flash FQBN FW       Flashes the given board with the target FW (expected port is ACM0)
+optional arguments:
+  -h, --help         show this help message and exit
+  --installKeys      Push local sshkeys to the robots
+  --launch LOCATION  Launch the robots software on robots
+  --botPull          Pull data from the robot at ROBOT_IP
+  --build PROFILE    Builds the workspace locally
+  --train MODEL      Trains a Yolov5 model locally
+  --install          Installs build to the registered robots
+  --diagnostic       Tests a workspace installation and tools
+  --initialize       Initializes registered devices
+  --upload           Uploads firmware with PIO
+  --clean            Clean the current bin and data, NOT recoverable; only run
+                     this if you are sure you want to
 
 To build the workspace you'll need to choose a profile (or configure a new one). The only profile currently is debug so run:
 
@@ -65,5 +72,5 @@ Building the workspace will generate a lot of files but the only ones we need to
       - package.xml
 
 
-In the future we will likely have a ros_teensy integration to build our firmware which will live in bin.
+
 
