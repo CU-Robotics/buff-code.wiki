@@ -2,11 +2,12 @@ This workspace is designed to make developing code for CU Robotics easy. The mai
 
 Some important features and tools used:
 - ROS basics
-- Catkin Build (technically part of ROS basics)
 - ROSLaunch
 - SSH connections
 - SCP (file transferring)
 - python (currently 3.6)
+- cpp
+- rust
 - Ubuntu 18.04
 - Bash scripts
 
