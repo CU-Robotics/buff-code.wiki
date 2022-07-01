@@ -6,7 +6,7 @@ This workspace is designed to be used in an Ubuntu18 environment. The guides to 
 
 Once you have Ubuntu18 installed follow the steps below to install the workspace:
 
-Its best to clone the repo in your home directory. You can get to you home directory like so:
+Its best to clone the repo in your home directory. You can get to your home directory from a bash terminal like so:
 
     cd 
 
@@ -31,7 +31,7 @@ If you don't have ssh keys setup use the https address:
 
     git clone https://github.com/CU-Robotics/buff-code.git
 
-Next you can run the install from the root of the project:
+Next you can run the install from the root of the project (~/buff-code):
 
     source buffpy/scripts/install.bash 
 
@@ -39,15 +39,15 @@ This script will need to run for awhile because there is a lot of things to inst
 
 The script is fairly straight forward, so long as you understand apt (Ubuntu's package manager) pip (pythons package manager) and CURL. 
 
-The script starts by updating apt and installing the dependencies from buffpy/config/install/dependencies.txt. You might notice some dependencies for other operating systems, this is not totally supported (but might be in the future). 
+The script starts by updating apt and installing the dependencies from buffpy/config/install/dependencies.txt. You might notice some dependencies files for other operating systems, this is not totally supported (but might be in the future). 
 
-Next the script will install all the python dependencies from buffpy/config/install/python3_requirements.txt. It is important that if you project uses a new dependency you add it to the corresponding config file.
+Next the script will install all the python dependencies from buffpy/config/install/python3_requirements.txt. It is important that if your project uses a new dependency you add it to the corresponding file.
 
 The script will then install ROS and it's dependencies, this was taken almost word for word from the ROS tutorials.
 
-Finally the script will install the teensy loader binaries to buffpy/bin (not totally support right now).
+Finally the script will install platformio and rust.
 
-To test the install you'll need to re-source the buff.bash (setup script) and then you can test buffpy.
+To test the install you'll need to re-source buff.bash (setup script) and then you can test buffpy.
 
     source buffpy/buff.bash
     buffpy -h
