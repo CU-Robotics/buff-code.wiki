@@ -5,19 +5,19 @@
 
 This section assumes you have installed docker and qemu. In a terminal run:
 
-    docker run -it -e DISPLAY=host.docker.internal --net=host mdsdev0/buffbox:x86_64-dev
+    docker run -it -e DISPLAY=host.docker.internal --net=host curobotics/buffbox:x86_64-dev
 
 If you have our code (windows support is iffy) you can also use the equivalent spinup alias:
 
-    spinup mdsdev0/buffbox:x86_64-dev
+    spinup x86_64-dev
 
-or, for m1 mac:
+or, for m1 mac/cross testing:
 
-    spinup mdsdev0/buffbox:aarch64-dev
+    spinup aarch64-dev
 
 Either of these commands should result in an interactive terminal in the container. Now you should be able to start our systems:
 
-    run live.yaml
+    run infantry-sim
 
 In another terminal check the container ID and connect to it:
 
@@ -29,6 +29,7 @@ Now we can use some of these commands to checkout the system:
     rostopic list # will list all rostopics, (all systems should have these)
     rostopic hz <topic> # will print the frequency of the topic
     rostopic echo <topic> # will print all messages on a topic
+    rosrun rviz rviz # should have a buff-code profile
     rosrun rqt_graph rqt_graph # will open a graph of all the ros nodes and topics
     rosrun rqt_image_view rqt_image_view # will open a view that can display images from a topic
 
@@ -62,15 +63,19 @@ you should see the usage output. There is also basic functionality to diagnose i
 
 ### Building
 
-Now that we know buffpy works we can build the workspace. 
+Now that we know buffpy works we can build the workspace. To build the rust code run:
 
-	buffpy --build deploy
+	buffpy --build rust
+
+To build the firmware run:
+
+	buffpy --build firmware
 
 If you have issues building the workspace you probably need to source buff.bash or you can clean the workspace.
 
   	buffpy --clean
 
-Be careful with this command because it can remove things you don't want it too. This function will remove whatever is at $PROJECT_ROOT/data and $PROJECT_ROOT/buffpy/lib. By changing the PROJECT_ROOT variable from bash or in buff.bash you will change what gets removed.
+Be careful with this command because it can remove things you don't want it too. This function will remove whatever is at $PROJECT_ROOT/data and $PROJECT_ROOT/buffpy/lib. By changing the PROJECT_ROOT variable from bash or in buff.bash you will change what gets removed. Clean will also clear any Docker/PIO/Cargo caches meaning the next build could take awhile.
 
 ### Installing to the robot
 
@@ -82,12 +87,12 @@ This will copy buffpy to the registered devices. You can add devices to the regi
 
 ### Launching
 
-To launch a system use the odyssey launch platform. This will spawn a system with the specified definition locally. 
+This will spawn a system with the specified definition locally. 
 
-  	run debug.yaml
+  	run penguin
 
 This script spawns the necessary threads for the vision pipeline (roscore and other debug nodes). If you want to launch a system on the robot you can ssh into the bot and call run.
 
         ssh -X cu-robotics@<HOSTNAME or IP>
         cd buff-code && source buffpy/buff.bash
-        run debug.yaml
+        run sentry
