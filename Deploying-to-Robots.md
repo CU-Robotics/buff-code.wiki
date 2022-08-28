@@ -1,3 +1,5 @@
+### Deprecated
+
 Our installation sends the local buffpy package to a set of devices with SCP. 
 
 The source code on each robot is the same. The difference is the configuration it is launched with. These configurations are defined in buffpy/config/system. Ex:
